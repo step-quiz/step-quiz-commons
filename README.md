@@ -2,7 +2,8 @@
 
 Els fitxers que comparteixen els webs de Step Quiz: els cursos de programació (LogoCat,
 KarelCat, KarelCat-P, PyCat, JSCat, HTMLCat i GeoCat) i, des d'octubre de 2026, també els webs de
-geometria que fan servir el **GeoMotor** (Figures d'examen i Teoremes que no t'esperes). Cada
+geometria que fan servir el **GeoMotor** (Figures d'examen i Teoremes que no t'esperes) i, des de
+novembre de 2026, Localitza l'errada (`errades`), que reaprofita mòduls d'Operacions. Cada
 fitxer és aquí **una sola vegada**: els webs en tenen una còpia que es posa al dia sola. Així,
 per exemple, canviar el text del peu de pàgina és un sol canvi en lloc de cinc.
 
@@ -18,10 +19,22 @@ per exemple, canviar el text del peu de pàgina és un sol canvi en lloc de cinc
 | `progress.js` | Exercicis i reptes superats (localStorage) | pycat, jscat, ggcat |
 | `certificat.js` | Certificat en acabar el curs i enllaç al curs següent (KarelCat → PyCat → JSCat) | karelcat, pycat, jscat |
 | `geo-motor.js` | GeoMotor: el motor de geometria dinàmica (construccions, interseccions amb branques, serialització). Va a `js/motor/geo-motor.js` | figures, teoremes |
+| `esm/punts.js` | La regla dels punts de cada pregunta: 10, i 2 menys per cada error, fins a 0. Mòdul ES, ve d'Operacions. Va a `js/comu/punts.js` | errades |
+| `esm/seguent.js`, `seguent.css` | La franja del final de cada pregunta («Molt bé! +8 punts») amb el botó «Següent». Mòdul ES, ve d'Operacions. Van a `js/comu/` i `css/` | errades |
 
 [`comuns.json`](comuns.json) diu, per a cada web, **quins fitxers rep, on van i amb quina
 configuració**. Allà hi ha tot el que és diferent d'un web a l'altre: quin és el projecte
 actual del selector, si el peu és fix, quines tecles té la barra, la clau del progrés…
+
+## Mòduls ES (`fitxers/esm/`)
+
+Els fitxers de `fitxers/esm/` són mòduls ES (`import`/`export`), com els d'Operacions. El
+`package.json` d'aquesta carpeta (`"type": "module"`) només serveix perquè Node els llegeixi així a
+les proves; no es copia a cap web. El pas «Sintaxi» de les proves de GitHub només mira
+`fitxers/*.js` (scripts clàssics); aquests mòduls els prova `tests/prova.mjs`, que els importa.
+
+**Operacions encara té la seva pròpia còpia** de `punts.js`, `seguent.js` i `seguent.css`: si en canvies
+un, canvia'l també allà (o, millor, passa Operacions a rebre'ls d'aquí, que és una decisió a part).
 
 ## El certificat i la cadena de cursos
 

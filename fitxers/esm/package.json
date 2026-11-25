@@ -1,0 +1,4 @@
+{
+  "_que_es": "Els .js d'aquesta carpeta són mòduls ES (import/export). Aquest fitxer fa que Node els llegeixi com a tals a les proves; no es copia a cap web.",
+  "type": "module"
+}

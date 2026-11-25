@@ -163,6 +163,15 @@
       "fitxers": {
         "js/motor/geo-motor.js": "geo-motor.js"
       }
+    },
+    "errades": {
+      "fitxers": {
+        "LICENSE": "LICENSE",
+        "LLICENCIA.md": "LLICENCIA.md",
+        "js/comu/punts.js": "esm/punts.js",
+        "js/comu/seguent.js": "esm/seguent.js",
+        "css/seguent.css": "seguent.css"
+      }
     }
   }
 }

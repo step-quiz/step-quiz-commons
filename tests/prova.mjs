@@ -11,6 +11,8 @@
 //   · progress.js → desa, no desgrava mai i fa servir la clau del web;
 //   · kbd-accessory.js → en pantalla tàctil hi ha una tecla per entrada i
 //                  escriuen a l'editor; amb ratolí no surt res.
+//   · esm/punts.js, esm/seguent.js → mòduls ES (errades): la regla dels punts
+//                  (10, 2 menys per error) i la franja «Següent»;
 //   · certificat.js → amb capítols pendents diu quants en falten; amb tots
 //                  superats mostra el certificat amb el nom i l'enllaç al curs
 //                  següent (o el final de la sèrie, a JSCat).
@@ -19,7 +21,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const ARREL = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -52,6 +54,31 @@ for (const [web, def] of Object.entries(COMUNS)) {
     const GM = d.window.GeoMotor;
     ok(GM && typeof GM.avalua === 'function' && GM.VERSIO === 1, `${web}: geo-motor.js no exposa window.GeoMotor (versió 1)`);
     ok(/FITXER COMÚ/.test(codi('geo-motor.js')), `${web}: geo-motor.js no porta l'avís de FITXER COMÚ`);
+  }
+
+  if (desti('esm/punts.js')) {
+    // Mòdul ES pur: es prova la font (fitxers/esm té package.json "type": "module")
+    ok(/FITXER COMÚ/.test(codi('esm/punts.js')), `${web}: punts.js no porta l'avís de FITXER COMÚ`);
+    const P = await import(pathToFileURL(path.join(ARREL, 'fitxers', 'esm', 'punts.js')).href);
+    ok(P.PUNTS_MAX === 10 && P.puntsAmbErrors(0) === 10 && P.puntsAmbErrors(1) === 8 && P.puntsAmbErrors(7) === 0, `${web}: punts.js no fa 10, 8… fins a 0`);
+    ok(P.validaPunts(8).ok && P.validaPunts(12).punts === 10 && !P.validaPunts(12).ok, `${web}: validaPunts no porta els punts dins del marge 0–10`);
+  }
+
+  if (desti('esm/seguent.js')) {
+    ok(/FITXER COMÚ/.test(codi('esm/seguent.js')), `${web}: seguent.js no porta l'avís de FITXER COMÚ`);
+    const d = dom('<div id="game-screen"></div>');
+    d.window.Element.prototype.scrollIntoView = function () {};   // jsdom no el té
+    globalThis.document = d.window.document;
+    const S = await import(pathToFileURL(path.join(ARREL, 'fitxers', 'esm', 'seguent.js')).href);
+    let premut = false;
+    const f = S.mostraSeguent({ punts: 8, onSeguent: () => { premut = true; } });
+    ok(f && /Molt bé!/.test(f.textContent) && /\+8 punts/.test(f.textContent), `${web}: la franja hauria de dir «Molt bé! +8 punts»`);
+    ok(S.mostraSeguent({ punts: 0, ultima: true, onSeguent() {} }).querySelector('button').textContent === 'Veure resultats', `${web}: a l'última pregunta el botó ha de dir «Veure resultats»`);
+    S.amagaSeguent();
+    const g = S.mostraSeguent({ punts: 6, onSeguent: () => { premut = true; } });
+    g.querySelector('button').click();
+    ok(premut && !d.window.document.querySelector('.franja-final'), `${web}: «Següent» hauria de cridar onSeguent i treure la franja`);
+    delete globalThis.document;
   }
 
   if (desti('family.js')) {
