@@ -93,8 +93,10 @@ for (const pagina of pagines) {
     const sel = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select,textarea,' +
       '[tabindex]:not([tabindex="-1"]),summary';
     const visible = e => e.getClientRects().length && !e.closest('details:not([open]) > :not(summary)');
+    // a SVG, el focus es marca sovint amb el traç (stroke): també compta
     const props = e => { const c = getComputedStyle(e);
-      return [c.outlineStyle, c.outlineWidth, c.boxShadow, c.backgroundColor, c.borderColor, c.textDecorationLine].join('|'); };
+      return [c.outlineStyle, c.outlineWidth, c.boxShadow, c.backgroundColor, c.borderColor, c.textDecorationLine,
+        c.stroke, c.strokeWidth].join('|'); };
     const out = [];
     for (const e of [...document.querySelectorAll(sel)].filter(visible).slice(0, 60)) {
       if (document.activeElement) document.activeElement.blur();

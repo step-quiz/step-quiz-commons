@@ -187,6 +187,13 @@
         "js/ui/peces-svg.js": "peces-svg.js",
         "css/peces.css": "peces.css"
       }
+    },
+    "mosaics": {
+      "fitxers": {
+        "js/motor/peces.js": "peces.js",
+        "js/ui/peces-svg.js": "peces-svg.js",
+        "css/peces.css": "peces.css"
+      }
     }
   }
 }

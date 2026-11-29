@@ -58,7 +58,7 @@ API (all mutate and return the piece unless stated):
 | `copia(p)` | deep copy |
 | `vertexs(p)` | world polygon |
 | `mou(p,dx,dy)`, `gira(p,graus)`, `reflecteix(p)`, `limita(p,caixa)` | `gir` normalised to [0,360) |
-| `encaixa(peces, i, {xarxa, vertexs, tol})` | translate piece i so its closest vertex lands on a grid point (`xarxa` = step, 0 = none) or on another piece's vertex, if within `tol` (default 0.3). Returns `{dx,dy}` or `null` |
+| `encaixa(peces, i, {xarxa, vertexs, punts, tol})` | translate piece i so its closest vertex lands on a grid point (`xarxa` = step, 0 = none), on another piece's vertex, or on an anchor point of `punts`, if within `tol` (default 0.3). Returns `{dx,dy}` or `null` |
 | `solapen(a,b)` / `solapades(peces)` | positive-area overlap; shared edges/vertices do **not** count. Ear-clipping triangulation (handles concave pieces; vertices lying on a candidate diagonal invalidate the ear) + SAT with 1e-7 tolerance |
 | `compara(peces, objectiu, {mostres})` | validation by sampling: `objectiu` = list of non-overlapping world polygons. k×k samples per unit (k = 8), offset by irrational amounts so no sample lies on a grid line or rational diagonal. Returns `{buits, fora, solapats, mostres, exacte}` (counts of samples). `exacte` ⇔ all three are 0 |
 | `clau(peces)` / `iguals(a,b)` | canonical state: multiset of rounded (1e-5) vertex sets. Independent of piece order, ids and each piece's own symmetries (a square turned 90° is equal). Polypad `isEqual` equivalent |
@@ -83,6 +83,7 @@ var T = PecesSVG.munta(svgElement, {
   gir: 90,                    // degrees per tap / R
   mirall: false,              // allow F
   encaixVertexs: true, tol: 0.35,
+  ancoratges: [[x, y], …],    // extra snap points (e.g. the vertex a challenge is built around)
   marcaSolapaments: false,    // adds .solapada to overlapping pieces
   fons: function (g, el) {},  // draw static content (frame, target) in model units into g
   etiqueta: function (p, i) {}, // aria-label
@@ -124,8 +125,8 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 
 1. In `comuns.json` → `webs.<repo>.fitxers`, add the destinations you need, e.g.
    `"js/motor/peces.js": "peces.js", "js/ui/peces-svg.js": "peces-svg.js", "js/ui/gest.js": "gest.js", "css/peces.css": "peces.css"`.
-2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). **mosaics does not have it
-   yet**; demostra gets it in batch 2, geopla in batch 3. Workflows can only be added from the GitHub web UI by the user. Until the
+2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). demostra gets it in batch 2,
+   geopla in batch 3, mosaics in batch 4. Workflows can only be added from the GitHub web UI by the user. Until the
    workflow exists, ship the synced copies in the web's ZIP (`python3 sincronitza.py <web> <web-dir>` produces them
    byte-identical, so the first workflow run finds nothing to change).
 3. Add the `<script>`/`<link>` tags, bump `?v=` with the web's `tools/versio.py`, add the web's own tests.
@@ -154,6 +155,6 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 | M2 | Text ↔ figure highlighting | teoremes | 2 | **done** (teoremes `docs/STATE.md`); geom deferred by the user: its 341 figures are PNG and would need redrawing as SVG |
 | P3 | Cut & recompose: phases R1–R4 | geopla | 3 | **done** (see geopla `docs/STATE.md`; integer cut engine `js/motor/retalla.js`) |
 | M4 | (a) rubber-band polygon | geopla | 3 | **done** (geopla `js/ui/tauler.js`) |
-| M5 | Tessellations + Escher deformation | mosaics | 4 | pending |
+| M5 | Tessellations + Escher deformation (no wallpaper groups) | mosaics | 4 | **done** (mosaics `docs/STATE.md`; page `pla.html`, engines `js/motor/pla.js`, `js/motor/escher.js`; uses the new `ancoratges` option) |
 | P2 | Ruler-and-compass challenges (new web) | new repo | 5 | pending (user must create the repo + Cloudflare Pages) |
 | M6 | "Fes-ho tu" in pau procedures | pau | — | **rejected** by the user |

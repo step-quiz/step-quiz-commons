@@ -26,6 +26,9 @@ node eines/auditoria-a11y.mjs ../geom index.html sol.html --fosc
 
 Surt amb error si troba alguna violació greu o crítica; amb `--tot` ensenya també les moderades.
 
+La prova de teclat avisa (⚠) quan un element no canvia d'aspecte en rebre el focus. Des del lot 4 (novembre
+de 2026) també compta el canvi de traç (`stroke`), que és com es marca el focus als elements SVG (peces, nanses).
+
 ## Què s'ha trobat i s'ha arreglat
 
 Abans hi havia violacions greus o crítiques a **15 dels 16 webs** (repas ja estava net, gràcies

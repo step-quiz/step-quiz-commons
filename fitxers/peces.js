@@ -317,8 +317,9 @@
     }
     /**
      * Encaixa la peça i de la llista: la trasllada perquè el seu vèrtex més
-     * proper caigui en un punt de la xarxa o en un vèrtex d'una altra peça,
-     * si n'és a menys de tol. op: { xarxa: pas (0 = cap), vertexs: true, tol: 0.3 }.
+     * proper caigui en un punt de la xarxa, en un vèrtex d'una altra peça o en
+     * un punt d'ancoratge, si n'és a menys de tol.
+     * op: { xarxa: pas (0 = cap), vertexs: true, punts: [[x, y], …] (ancoratges), tol: 0.3 }.
      * Torna el desplaçament aplicat { dx, dy } o null si no ha encaixat.
      */
     function encaixa(peces, i, op) {
@@ -342,6 +343,9 @@
                         prova(w[0] - v[0], w[1] - v[1]);
                     });
                 });
+            (op.punts || []).forEach(function (w) {
+                prova(w[0] - v[0], w[1] - v[1]);
+            });
         });
         if (!millor) return null;
         mou(p, millor.dx, millor.dy);

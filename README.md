@@ -19,8 +19,8 @@ per exemple, canviar el text del peu de pàgina és un sol canvi en lloc de cinc
 | `progress.js` | Exercicis i reptes superats (localStorage) | pycat, jscat, ggcat |
 | `certificat.js` | Certificat en acabar el curs i enllaç al curs següent (KarelCat → PyCat → JSCat) | karelcat, pycat, jscat |
 | `geo-motor.js` | GeoMotor: el motor de geometria dinàmica (construccions, interseccions amb branques, serialització). Va a `js/motor/geo-motor.js` | figures, teoremes |
-| `peces.js` | Peces: el motor de les peces que l'alumne arrossega, gira i encaixa (tangram, poliòminos, regletes, fitxes d'àlgebra), solapaments i validació d'un repte. Pur, sense DOM. Va a `js/motor/peces.js` | demostra, geopla |
-| `peces-svg.js`, `peces.css` | El taulell de peces a la pantalla: arrossegar, tocar per girar, teclat, desfer i refer. Van a `js/ui/` i `css/` | demostra, geopla |
+| `peces.js` | Peces: el motor de les peces que l'alumne arrossega, gira i encaixa (tangram, poliòminos, regletes, fitxes d'àlgebra), solapaments i validació d'un repte. Pur, sense DOM. Va a `js/motor/peces.js` | demostra, geopla, mosaics |
+| `peces-svg.js`, `peces.css` | El taulell de peces a la pantalla: arrossegar, tocar per girar, teclat, desfer i refer. Van a `js/ui/` i `css/` | demostra, geopla, mosaics |
 | `gest.js` | La mà que fa el gest: un dit que ensenya què es pot arrossegar i se'n va al primer toc. Va a `js/ui/gest.js` | demostra |
 | `esm/punts.js` | La regla dels punts de cada pregunta: 10, i 2 menys per cada error, fins a 0. Mòdul ES, ve d'Operacions. Va a `js/comu/punts.js` | errades |
 | `esm/seguent.js`, `seguent.css` | La franja del final de cada pregunta («Molt bé! +8 punts») amb el botó «Següent». Mòdul ES, ve d'Operacions. Van a `js/comu/` i `css/` | errades |
@@ -64,9 +64,11 @@ completa, per a una IA, és a [`docs/PECES.md`](docs/PECES.md) (en anglès), amb
 - **Prova-ho a mà:** obre [`eines/peces-prova.html`](eines/peces-prova.html) amb doble clic. Hi ha tres reptes
   (Pitàgores, el tangram i les fitxes d'àlgebra de (x + 1)²). Arrossega una peça; toca-la sense
   moure-la i gira; amb el teclat, Tab, fletxes, R, F, Ctrl+Z.
-- **Les reben demostra** (des del lot 2, per a l'esglaó «Munta-ho») i **geopla** (des del lot 3, per a
-  «Retalla i recompon»; geopla no fa servir `gest.js`). Per rebre-les, un web ha de tenir una entrada a
-  `comuns.json` i el workflow `comuns.yml` (mosaics encara no el té).
+- **Les reben demostra** (des del lot 2, per a l'esglaó «Munta-ho»), **geopla** (des del lot 3, per a
+  «Retalla i recompon») i **mosaics** (des del lot 4, per a «Omple el pla»); geopla i mosaics no fan servir
+  `gest.js`. Per rebre-les, un web ha de tenir una entrada a `comuns.json` i el workflow `comuns.yml`.
+- **Ancoratges** (lot 4): `PecesSVG.munta(svg, { ancoratges: [[0, 0]] })` fa que els vèrtexs de les peces
+  s'enganxin també a aquests punts (mosaics hi envolta un vèrtex).
 - La capçalera de cada fitxer diu el camí que té **al web** (`FITXER: js/motor/peces.js`), com el GeoMotor, i
   cap no porta cap adreça `http`: els tests dels webs ho comproven.
 

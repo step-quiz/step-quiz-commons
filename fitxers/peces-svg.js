@@ -21,6 +21,8 @@
  *   Coordenades: les del model (unitats de la xarxa, y cap amunt). El viewBox
  *      és la caixa op.caixa amb un marge; el grup g.peces-model gira l'eix y
  *      (scale(1, -1)), de manera que tot s'hi dibuixa en unitats del model.
+ *   op.ancoratges: punts [x, y] on també encaixen els vèrtexs (a més de la
+ *      xarxa i els vèrtexs de les altres peces).
  *   munta(svg, op) torna l'API: peces(), posa(peces, { anima }), gira(id, g),
  *      reflecteix(id), desfes(), refes(), grups { fons, peces, sobre },
  *      destrueix(). op.quanCanvia(peces, causa) es crida després de cada
@@ -64,7 +66,12 @@
         var pas = op.xarxa === undefined ? 1 : op.xarxa;
         var marge = op.marge === undefined ? 0.5 : op.marge;
         var pasGir = op.gir || 90;
-        var opEncaix = { xarxa: pas, vertexs: op.encaixVertexs !== false, tol: op.tol === undefined ? 0.35 : op.tol };
+        var opEncaix = {
+            xarxa: pas,
+            vertexs: op.encaixVertexs !== false,
+            punts: op.ancoratges || [],
+            tol: op.tol === undefined ? 0.35 : op.tol,
+        };
         var peces = (op.peces || []).map(P.copia);
         var hist = P.historial(op.maxHistorial || 200);
         var quan = op.quanCanvia || function () {};
@@ -152,8 +159,13 @@
             // xarxa (un triangle): després d'un gir o un mirall, l'encaix arriba més lluny.
             var o = opEncaix;
             if (causa === 'gira' || causa === 'mirall')
-                o = { xarxa: pas, vertexs: opEncaix.vertexs, tol: Math.max(opEncaix.tol, 0.75 * (pas || 1)) };
-            if (pas > 0 || o.vertexs) P.encaixa(peces, i, o);
+                o = {
+                    xarxa: pas,
+                    vertexs: opEncaix.vertexs,
+                    punts: opEncaix.punts,
+                    tol: Math.max(opEncaix.tol, 0.75 * (pas || 1)),
+                };
+            if (pas > 0 || o.vertexs || o.punts.length) P.encaixa(peces, i, o);
             P.limita(p, C);
             pinta(p);
             desa(causa);
