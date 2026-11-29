@@ -47,3 +47,8 @@ Els webs reben aquests fitxers cada dia (workflow `comuns.yml` de cada web). Als
 **GeoMotor** (`fitxers/geo-motor.js`): el fan servir figures i teoremes (a `js/motor/geo-motor.js`). És pur, sense DOM;
 qualsevol canvi ha de passar `node tests/geo-motor.test.js` i no pot trencar les construccions desades (format
 `versio: 1`): si cal un canvi incompatible, s'augmenta la versió i `llegeix()` ha de continuar llegint la 1.
+
+**Peces i gest** (`fitxers/peces.js`, `peces-svg.js`, `gest.js`, `peces.css`): llegeix [`docs/PECES.md`](docs/PECES.md)
+abans de tocar-los. `peces.js` és pur (tests: `node tests/peces.test.js`); la vista i el gest es proven amb jsdom
+(`node tests/peces-dom.test.mjs`) i, el ratolí, amb Playwright sobre `eines/peces-prova.html`. Cap atribut `style` (CSP).
+Les decisions D1–D3 (no incrustar Polypad, què es pot agafar de Mathigon, el veredicte als reptes) hi són i manen.

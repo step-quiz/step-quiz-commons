@@ -19,6 +19,9 @@ per exemple, canviar el text del peu de pàgina és un sol canvi en lloc de cinc
 | `progress.js` | Exercicis i reptes superats (localStorage) | pycat, jscat, ggcat |
 | `certificat.js` | Certificat en acabar el curs i enllaç al curs següent (KarelCat → PyCat → JSCat) | karelcat, pycat, jscat |
 | `geo-motor.js` | GeoMotor: el motor de geometria dinàmica (construccions, interseccions amb branques, serialització). Va a `js/motor/geo-motor.js` | figures, teoremes |
+| `peces.js` | Peces: el motor de les peces que l'alumne arrossega, gira i encaixa (tangram, poliòminos, regletes, fitxes d'àlgebra), solapaments i validació d'un repte. Pur, sense DOM. Va a `js/motor/peces.js` | encara cap (vegeu més avall) |
+| `peces-svg.js`, `peces.css` | El taulell de peces a la pantalla: arrossegar, tocar per girar, teclat, desfer i refer. Van a `js/ui/` i `css/` | encara cap |
+| `gest.js` | La mà que fa el gest: un dit que ensenya què es pot arrossegar i se'n va al primer toc | encara cap |
 | `esm/punts.js` | La regla dels punts de cada pregunta: 10, i 2 menys per cada error, fins a 0. Mòdul ES, ve d'Operacions. Va a `js/comu/punts.js` | errades |
 | `esm/seguent.js`, `seguent.css` | La franja del final de cada pregunta («Molt bé! +8 punts») amb el botó «Següent». Mòdul ES, ve d'Operacions. Van a `js/comu/` i `css/` | errades |
 
@@ -51,6 +54,19 @@ LogoCat no fa cap petició fora del seu domini (l'alumnat és menor d'edat; el w
 que ho comprova). Per això la seva configuració de `family.js` porta `"fontExterna": false`: la
 paraula «EXPLORA» surt amb la lletra de reserva en lloc de la Josefin Sans de Google Fonts. Els
 altres webs no porten l'opció i continuen carregant-la.
+
+## Les peces i el gest (novembre de 2026)
+
+Són les idees de Polypad i Mathigon aprovades a la revisió de novembre de 2026, fetes aquí
+mateix (sense incrustar Polypad: els webs no fan cap petició a internet). L'especificació
+completa, per a una IA, és a [`docs/PECES.md`](docs/PECES.md) (en anglès), amb les decisions D1–D3 i el pla per lots.
+
+- **Prova-ho a mà:** obre [`eines/peces-prova.html`](eines/peces-prova.html) amb doble clic. Hi ha tres reptes
+  (Pitàgores, el tangram i les fitxes d'àlgebra de (x + 1)²). Arrossega una peça; toca-la sense
+  moure-la i gira; amb el teclat, Tab, fletxes, R, F, Ctrl+Z.
+- **Encara no les rep cap web.** El primer serà demostra (lot 2, l'esglaó «Munta-ho tu»). Per
+  rebre-les, un web ha de tenir el workflow `comuns.yml` (demostra, geopla i mosaics encara no el tenen) i
+  una entrada a `comuns.json`.
 
 ## Com arriben als webs
 
@@ -90,7 +106,7 @@ Per a cada web, genera els fitxers tal com els rebrà i els executa en un navega
 GeoMotor, a més, té els seus propis tests sense dependències, `node tests/geo-motor.test.js`, que
 `prova.mjs` també executa: interseccions contra les solucions analítiques, cada tipus de
 conveniència igual que la seva construcció amb primitives, continuïtat de les branques i
-serialització byte a byte):
+serialització byte a byte; i les peces, `tests/peces.test.js` i `tests/peces-dom.test.mjs`):
 el selector té les cinc icones (i cada icona existeix al web), els punts de tall del web, i la lletra de Google només si el web la vol, el peu és fix o no, el progrés es
 desa amb la clau de sempre (si canviés, l'alumnat el perdria) i la barra de tecles escriu a
 l'editor.

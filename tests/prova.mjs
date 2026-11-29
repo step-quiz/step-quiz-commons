@@ -16,6 +16,8 @@
 //   · certificat.js → amb capítols pendents diu quants en falten; amb tots
 //                  superats mostra el certificat amb el nom i l'enllaç al curs
 //                  següent (o el final de la sèrie, a JSCat).
+//   · peces.js, peces-svg.js, gest.js → tests/peces.test.js i
+//                  tests/peces-dom.test.mjs (encara no els rep cap web).
 // També comprova que tots els fitxers de comuns.json existeixen.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -208,6 +210,21 @@ try {
 } catch (e) {
   ok(false, 'tests/geo-motor.test.js falla:\n' + String(e.stdout || e.message).split('\n').filter(l => /✗/.test(l)).join('\n'));
 }
+
+// El motor de peces (fitxers/peces.js) i el taulell i el gest (peces-svg.js, gest.js)
+for (const [fitxer, marca] of [['peces.test.js', 'PECES'], ['peces-dom.test.mjs', 'PECES-DOM']]) {
+  console.log(`· ${fitxer}`);
+  try {
+    const sortida = execFileSync(process.execPath, [path.join(ARREL, 'tests', fitxer)], { stdio: 'pipe' }).toString();
+    const m = new RegExp(marca + ': (\\d+) correctes').exec(sortida);
+    ok(!!m, `tests/${fitxer} no ha acabat bé`);
+    if (m) oks += Number(m[1]) - 1;
+  } catch (e) {
+    ok(false, `tests/${fitxer} falla:\n` + String(e.stdout || e.message).split('\n').filter(l => /✗/.test(l)).join('\n'));
+  }
+}
+for (const f of ['peces.js', 'peces-svg.js', 'gest.js', 'peces.css'])
+  ok(/FITXER COMÚ/.test(fs.readFileSync(path.join(ARREL, 'fitxers', f), 'utf8')), `fitxers/${f} no porta l'avís de FITXER COMÚ`);
 
 console.log(errors ? `\n✗ ${errors} errors (${oks} comprovacions correctes)` : `\n✓ Tot correcte: ${oks} comprovacions.`);
 process.exit(errors ? 1 : 0);

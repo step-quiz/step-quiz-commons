@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Peces · pàgina de prova</title>
+<link rel="stylesheet" href="../fitxers/peces.css">
+<link rel="stylesheet" href="peces-prova.css">
+</head>
+<body>
+<main>
+<h1>Peces · pàgina de prova</h1>
+<p>Prova a mà dels fitxers comuns <code>peces.js</code>, <code>peces-svg.js</code>, <code>gest.js</code> i <code>peces.css</code>, amb la mateixa CSP que els webs. Obre-la amb doble clic.</p>
+<p>
+<label for="repte">Repte</label>
+<select id="repte">
+<option value="pitagores">Pitàgores: a² + b² = c²</option>
+<option value="tangram">Tangram: torna a fer el quadrat</option>
+<option value="algebra">Fitxes d'àlgebra: (x + 1)²</option>
+</select>
+</p>
+<p id="consigna"></p>
+<svg id="taulell" role="application" aria-describedby="ajuda"></svg>
+<p class="botons">
+<button type="button" id="desfes">Desfés</button>
+<button type="button" id="refes">Refés</button>
+<button type="button" id="mirall">Mirall de la peça triada</button>
+<button type="button" id="solucio">Mostra la solució</button>
+<button type="button" id="gest">Mostra el gest</button>
+</p>
+<p id="estat" aria-live="polite"></p>
+<p id="ajuda" class="nota">Arrossega una peça; toca-la sense moure-la i gira. Teclat: Tab, fletxes, R (Maj+R a l'altre costat), F (mirall), Ctrl+Z, Ctrl+Y.</p>
+</main>
+<script src="../fitxers/peces.js"></script>
+<script src="../fitxers/gest.js"></script>
+<script src="../fitxers/peces-svg.js"></script>
+<script src="peces-prova.js"></script>
+</body>
+</html>

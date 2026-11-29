@@ -1,0 +1,51 @@
+/* eines/peces-prova.css — només per a eines/peces-prova.html (no va a cap web) */
+body {
+    margin: 0;
+    font: 17px/1.5 system-ui, sans-serif;
+    color: #14213d;
+    background: #fff;
+}
+main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+}
+#taulell {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f4f6fb;
+    border-radius: 12px;
+}
+.objectiu {
+    fill: #ffffff;
+    stroke: #14213d;
+    stroke-width: 2px;
+}
+.etiqueta {
+    font: 600 0.9px system-ui, sans-serif;
+    fill: #14213d;
+    text-anchor: middle;
+}
+.botons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+button,
+select {
+    font: inherit;
+    min-height: 44px;
+    padding: 6px 14px;
+}
+#estat {
+    font-weight: 600;
+    min-height: 1.5em;
+}
+#estat.fet {
+    color: #1d7a4f;
+}
+.nota {
+    color: #5a6479;
+    font-size: 15px;
+}
