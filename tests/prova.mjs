@@ -16,8 +16,9 @@
 //   · certificat.js → amb capítols pendents diu quants en falten; amb tots
 //                  superats mostra el certificat amb el nom i l'enllaç al curs
 //                  següent (o el final de la sèrie, a JSCat).
-//   · peces.js, peces-svg.js, gest.js → tests/peces.test.js i
-//                  tests/peces-dom.test.mjs (encara no els rep cap web).
+//   · peces.js, gest.js, peces-svg.js → s'executen al navegador simulat, amb la
+//                  capçalera del camí del web i cap adreça http; a més,
+//                  tests/peces.test.js i tests/peces-dom.test.mjs.
 // També comprova que tots els fitxers de comuns.json existeixen.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -56,6 +57,20 @@ for (const [web, def] of Object.entries(COMUNS)) {
     const GM = d.window.GeoMotor;
     ok(GM && typeof GM.avalua === 'function' && GM.VERSIO === 1, `${web}: geo-motor.js no exposa window.GeoMotor (versió 1)`);
     ok(/FITXER COMÚ/.test(codi('geo-motor.js')), `${web}: geo-motor.js no porta l'avís de FITXER COMÚ`);
+  }
+
+  if (desti('peces.js')) {
+    // Peces, gest i taulell: scripts clàssics, en aquest ordre (com als webs)
+    const d = dom('<svg id="t"></svg>');
+    executa(d, codi('peces.js') + codi('gest.js') + codi('peces-svg.js'));
+    const w = d.window;
+    ok(w.Peces && w.Peces.VERSIO === 1 && w.Gest && w.PecesSVG, `${web}: peces.js, gest.js i peces-svg.js no exposen Peces, Gest i PecesSVG`);
+    for (const f of ['peces.js', 'gest.js', 'peces-svg.js'])
+      ok(codi(f).includes(`FITXER: ${desti(f)}`), `${web}: la capçalera de ${f} no diu el camí del web (${desti(f)})`);
+    for (const f of ['peces.js', 'gest.js', 'peces-svg.js'])
+      ok(!/['"`]https?:\/\//.test(codi(f)), `${web}: ${f} porta una adreça http (els tests dels webs no ho deixen)`);
+    const T = w.PecesSVG.munta(w.document.getElementById('t'), { peces: [w.Peces.peca(w.Peces.FORMES.quadrat(1))] });
+    ok(w.document.querySelectorAll('.peca').length === 1 && T.peces().length === 1, `${web}: el taulell no dibuixa la peça`);
   }
 
   if (desti('esm/punts.js')) {

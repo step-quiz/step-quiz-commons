@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * PROJECTE: step-quiz-commons (Step Quiz, vanilla JS)
- * FITXER: fitxers/peces-svg.js   (als webs: js/ui/peces-svg.js)
+ * FITXER: js/ui/peces-svg.js   (a step-quiz-commons: fitxers/peces-svg.js)
  *
  * FITXER COMÚ: ve de step-quiz/step-quiz-commons i se sobreescriu sol cada dia
  * (workflow «Fitxers comuns»). No l'editis al web: canvia'l a step-quiz-commons
@@ -14,7 +14,8 @@
  *        · Teclat (la peça amb el focus): fletxes (un pas), R / Maj+R (gira),
  *          F (mirall, si op.mirall), Ctrl+Z / Ctrl+Y (desfer, refer).
  * ARQUITECTURA: Script clàssic. Compatible amb la CSP dels webs (style-src
- *      'self'): cap atribut style; només classes i atributs SVG. El web posa
+ *      'self'): cap atribut style; només classes i atributs SVG. Cap adreça http
+ *      al codi: l'espai de noms es pren de l'svg rebut (svg.namespaceURI). El web posa
  *      els colors al seu CSS: .peces-punt, .peca, .peca.<classe>, .peca:focus,
  *      .peca.arrossegant, .peca.solapada, .peca.fixa (vegeu fitxers/peces.css).
  *   Coordenades: les del model (unitats de la xarxa, y cap amunt). El viewBox
@@ -29,8 +30,10 @@
  */
 (function (arrel) {
     'use strict';
-    var NS = 'http://www.w3.org/2000/svg';
     var P = arrel.Peces;
+    // L'espai de noms de l'SVG es pren de l'element mateix (svg.namespaceURI): així
+    // cap fitxer no porta cap adreça http (els tests dels webs ho comproven).
+    var NS = null;
 
     function el(tag, at, pare) {
         var e = document.createElementNS(NS, tag);
@@ -56,6 +59,7 @@
 
     function munta(svg, op) {
         op = op || {};
+        NS = svg.namespaceURI;
         var C = op.caixa || { x0: 0, y0: 0, x1: 10, y1: 10 };
         var pas = op.xarxa === undefined ? 1 : op.xarxa;
         var marge = op.marge === undefined ? 0.5 : op.marge;

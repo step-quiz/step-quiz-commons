@@ -172,6 +172,14 @@
         "js/comu/seguent.js": "esm/seguent.js",
         "css/seguent.css": "seguent.css"
       }
+    },
+    "demostra": {
+      "fitxers": {
+        "js/motor/peces.js": "peces.js",
+        "js/ui/gest.js": "gest.js",
+        "js/ui/peces-svg.js": "peces-svg.js",
+        "css/peces.css": "peces.css"
+      }
     }
   }
 }

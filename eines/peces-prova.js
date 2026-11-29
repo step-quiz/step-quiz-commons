@@ -63,8 +63,8 @@
                 return [
                     P.peca([[3, 0], [7, 0], [3, 3]], { id: 't1' }),
                     P.peca([[7, 0], [7, 3], [3, 3]], { id: 't2', classe: 'b' }),
-                    P.peca([[0, 3], [3, 3], [0, 7]], { id: 't3' }),
-                    P.peca([[3, 3], [3, 7], [0, 7]], { id: 't4', classe: 'b' }),
+                    P.peca([[0, 3], [3, 3], [3, 7]], { id: 't3' }),
+                    P.peca([[0, 3], [3, 7], [0, 7]], { id: 't4', classe: 'b' }),
                 ];
             },
             fet: 'Fet! El que queda lliure són dos quadrats: a² + b². Les peces i el marc són els mateixos: a² + b² = c².',

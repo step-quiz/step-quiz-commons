@@ -17,7 +17,11 @@ see `CLAUDE.md`). The user approved building Polypad-style manipulation **in-hou
 | `peces.css` | `css/peces.css` | CSS | default look; theme via `--peces-*` custom properties in the web's own CSS loaded after it |
 
 Load order in a page: `peces.js` → `gest.js` (optional) → `peces-svg.js` → web code. All four carry the
-`FITXER COMÚ` banner; never edit them inside a web.
+`FITXER COMÚ` banner; never edit them inside a web. The banner's `FITXER:` line states the **destination path in the
+web** (e.g. `FITXER: js/motor/peces.js   (a step-quiz-commons: fitxers/peces.js)`), like GeoMotor, because web repo
+tests check that every JS header names its own path. **No `http(s)://` string anywhere** in these files (web repo tests
+forbid it): the SVG namespace is taken from the element passed in (`svg.namespaceURI` / `parent.namespaceURI`).
+`tests/prova.mjs` checks both rules for every web that receives the files.
 
 Test page (not shipped to any web): `eines/peces-prova.html` (+ `.js`, `.css`) — open by double click; same CSP as the
 webs; three challenges (Pythagoras rearrangement, tangram, algebra tiles `(x+1)²`).
@@ -92,6 +96,8 @@ T.grups.{model, fons, peces, sobre}; T.element(tag, attrs, parent); T.destrueix(
 - DOM: `svg.peces-taulell > g.peces-model[transform=scale(1,-1)] > g.peces-xarxa, g.peces-fons, g.peces-peces, g.peces-sobre`.
   Text drawn inside `g.peces-model` is upside down: give it its own `transform="scale(1,-1)"` and `y = −y`.
 - Piece = `polygon.peca[.classe][.fixa][.arrossegant][.solapada][data-id][tabindex=0 role=button]`, `vector-effect=non-scaling-stroke`.
+- Focus style is on `.peca:focus` (not only `:focus-visible`): the focused piece *is* the selected one, also after a tap
+  (`peces-svg.js` focuses it on pointerdown).
 - Interaction: drag (snap on release), tap without moving (> 0.12 units = move) rotates; after a rotation/mirror the snap
   tolerance is raised to `0.75 · xarxa` because rotating a triangle about its centroid leaves vertices at thirds of a step.
   Keyboard on a focused piece: arrows (one grid step), R / Shift+R, F (if `mirall`), Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z.
@@ -118,8 +124,10 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 
 1. In `comuns.json` → `webs.<repo>.fitxers`, add the destinations you need, e.g.
    `"js/motor/peces.js": "peces.js", "js/ui/peces-svg.js": "peces-svg.js", "js/ui/gest.js": "gest.js", "css/peces.css": "peces.css"`.
-2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). **demostra, geopla and mosaics
-   do not have it yet** (Nov 2026); workflows can only be added from the GitHub web UI by the user.
+2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). **geopla and mosaics do not
+   have it yet**; demostra gets it in batch 2. Workflows can only be added from the GitHub web UI by the user. Until the
+   workflow exists, ship the synced copies in the web's ZIP (`python3 sincronitza.py <web> <web-dir>` produces them
+   byte-identical, so the first workflow run finds nothing to change).
 3. Add the `<script>`/`<link>` tags, bump `?v=` with the web's `tools/versio.py`, add the web's own tests.
 
 ## 8. Decisions (approved by the user, Nov 2026)
@@ -142,8 +150,8 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 | M3 | Gesture hint | step-quiz-commons | 1 | **done** |
 | D1–D3 | Decisions | step-quiz-commons | 1 | **recorded** (§8) |
 | M7 | Live numbers in Veure | demostra | 1 | already present: every `js/motor/figures.js` figure prints the current values; no change |
-| M1 | "Munta-ho tu" step | demostra | 2 | pending (needs `comuns.yml` in demostra) |
-| M2 | Text ↔ figure highlighting | teoremes, then geom | 2 | pending |
+| M1 | "Munta-ho" step (5 puzzles) | demostra | 2 | **done** (see demostra `docs/STATE.md`) |
+| M2 | Text ↔ figure highlighting | teoremes | 2 | **done** (teoremes `docs/STATE.md`); geom deferred by the user: its 341 figures are PNG and would need redrawing as SVG |
 | P3 | Cut & recompose (new geopla phases) | geopla | 3 | pending |
 | M4 | (a) rubber-band polygon | geopla | 3 | pending |
 | M5 | Tessellations + Escher deformation | mosaics | 4 | pending |

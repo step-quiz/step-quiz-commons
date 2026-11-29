@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * PROJECTE: step-quiz-commons (Step Quiz, vanilla JS)
- * FITXER: fitxers/peces.js   (als webs: js/motor/peces.js)
+ * FITXER: js/motor/peces.js   (a step-quiz-commons: fitxers/peces.js)
  *
  * FITXER COMÚ: ve de step-quiz/step-quiz-commons i se sobreescriu sol cada dia
  * (workflow «Fitxers comuns»). No l'editis al web: canvia'l a step-quiz-commons

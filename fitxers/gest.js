@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * PROJECTE: step-quiz-commons (Step Quiz, vanilla JS)
- * FITXER: fitxers/gest.js   (als webs: js/ui/gest.js)
+ * FITXER: js/ui/gest.js   (a step-quiz-commons: fitxers/gest.js)
  *
  * FITXER COMÚ: ve de step-quiz/step-quiz-commons i se sobreescriu sol cada dia
  * (workflow «Fitxers comuns»). No l'editis al web: canvia'l a step-quiz-commons
@@ -28,11 +28,11 @@
  */
 (function (arrel) {
     'use strict';
-    var NS = 'http://www.w3.org/2000/svg';
     var actius = []; // { svg, atura }
 
+    // L'espai de noms es pren de l'svg (cap adreça http al codi)
     function el(tag, at, pare) {
-        var e = document.createElementNS(NS, tag);
+        var e = document.createElementNS(pare.namespaceURI, tag);
         for (var k in at) if (Object.prototype.hasOwnProperty.call(at, k)) e.setAttribute(k, at[k]);
         if (pare) pare.appendChild(e);
         return e;
