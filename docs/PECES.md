@@ -124,8 +124,8 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 
 1. In `comuns.json` → `webs.<repo>.fitxers`, add the destinations you need, e.g.
    `"js/motor/peces.js": "peces.js", "js/ui/peces-svg.js": "peces-svg.js", "js/ui/gest.js": "gest.js", "css/peces.css": "peces.css"`.
-2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). **geopla and mosaics do not
-   have it yet**; demostra gets it in batch 2. Workflows can only be added from the GitHub web UI by the user. Until the
+2. The web must have `.github/workflows/comuns.yml` (copy of `plantilles/comuns.yml`). **mosaics does not have it
+   yet**; demostra gets it in batch 2, geopla in batch 3. Workflows can only be added from the GitHub web UI by the user. Until the
    workflow exists, ship the synced copies in the web's ZIP (`python3 sincronitza.py <web> <web-dir>` produces them
    byte-identical, so the first workflow run finds nothing to change).
 3. Add the `<script>`/`<link>` tags, bump `?v=` with the web's `tools/versio.py`, add the web's own tests.
@@ -152,8 +152,8 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 | M7 | Live numbers in Veure | demostra | 1 | already present: every `js/motor/figures.js` figure prints the current values; no change |
 | M1 | "Munta-ho" step (5 puzzles) | demostra | 2 | **done** (see demostra `docs/STATE.md`) |
 | M2 | Text ↔ figure highlighting | teoremes | 2 | **done** (teoremes `docs/STATE.md`); geom deferred by the user: its 341 figures are PNG and would need redrawing as SVG |
-| P3 | Cut & recompose (new geopla phases) | geopla | 3 | pending |
-| M4 | (a) rubber-band polygon | geopla | 3 | pending |
+| P3 | Cut & recompose: phases R1–R4 | geopla | 3 | **done** (see geopla `docs/STATE.md`; integer cut engine `js/motor/retalla.js`) |
+| M4 | (a) rubber-band polygon | geopla | 3 | **done** (geopla `js/ui/tauler.js`) |
 | M5 | Tessellations + Escher deformation | mosaics | 4 | pending |
 | P2 | Ruler-and-compass challenges (new web) | new repo | 5 | pending (user must create the repo + Cloudflare Pages) |
 | M6 | "Fes-ho tu" in pau procedures | pau | — | **rejected** by the user |

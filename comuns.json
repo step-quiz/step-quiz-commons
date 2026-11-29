@@ -180,6 +180,13 @@
         "js/ui/peces-svg.js": "peces-svg.js",
         "css/peces.css": "peces.css"
       }
+    },
+    "geopla": {
+      "fitxers": {
+        "js/motor/peces.js": "peces.js",
+        "js/ui/peces-svg.js": "peces-svg.js",
+        "css/peces.css": "peces.css"
+      }
     }
   }
 }

@@ -62,12 +62,14 @@ for (const [web, def] of Object.entries(COMUNS)) {
   if (desti('peces.js')) {
     // Peces, gest i taulell: scripts clàssics, en aquest ordre (com als webs)
     const d = dom('<svg id="t"></svg>');
-    executa(d, codi('peces.js') + codi('gest.js') + codi('peces-svg.js'));
+    // gest.js és opcional (geopla no el fa servir)
+    const js = ['peces.js', 'gest.js', 'peces-svg.js'].filter(f => desti(f));
+    executa(d, js.map(codi).join(''));
     const w = d.window;
-    ok(w.Peces && w.Peces.VERSIO === 1 && w.Gest && w.PecesSVG, `${web}: peces.js, gest.js i peces-svg.js no exposen Peces, Gest i PecesSVG`);
-    for (const f of ['peces.js', 'gest.js', 'peces-svg.js'])
+    ok(w.Peces && w.Peces.VERSIO === 1 && w.PecesSVG && (!desti('gest.js') || w.Gest), `${web}: ${js.join(', ')} no exposen Peces, PecesSVG (i Gest)`);
+    for (const f of js)
       ok(codi(f).includes(`FITXER: ${desti(f)}`), `${web}: la capçalera de ${f} no diu el camí del web (${desti(f)})`);
-    for (const f of ['peces.js', 'gest.js', 'peces-svg.js'])
+    for (const f of js)
       ok(!/['"`]https?:\/\//.test(codi(f)), `${web}: ${f} porta una adreça http (els tests dels webs no ho deixen)`);
     const T = w.PecesSVG.munta(w.document.getElementById('t'), { peces: [w.Peces.peca(w.Peces.FORMES.quadrat(1))] });
     ok(w.document.querySelectorAll('.peca').length === 1 && T.peces().length === 1, `${web}: el taulell no dibuixa la peça`);
