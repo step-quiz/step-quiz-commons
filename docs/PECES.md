@@ -156,5 +156,5 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 | P3 | Cut & recompose: phases R1–R4 | geopla | 3 | **done** (see geopla `docs/STATE.md`; integer cut engine `js/motor/retalla.js`) |
 | M4 | (a) rubber-band polygon | geopla | 3 | **done** (geopla `js/ui/tauler.js`) |
 | M5 | Tessellations + Escher deformation (no wallpaper groups) | mosaics | 4 | **done** (mosaics `docs/STATE.md`; page `pla.html`, engines `js/motor/pla.js`, `js/motor/escher.js`; uses the new `ancoratges` option) |
-| P2 | Ruler-and-compass challenges (new web) | new repo | 5 | pending (user must create the repo + Cloudflare Pages) |
+| P2 | Ruler-and-compass challenges (new web) | compas | 5 | **done** (repo `step-quiz/compas`, `compas.step-quiz.net`: 12 challenges E1–E12 on GeoMotor, verdict = exact match + same ids after moving the givens; see compas `docs/SPEC.md`) |
 | M6 | "Fes-ho tu" in pau procedures | pau | — | **rejected** by the user |
