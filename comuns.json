@@ -194,6 +194,13 @@
         "js/ui/peces-svg.js": "peces-svg.js",
         "css/peces.css": "peces.css"
       }
+    },
+    "compas": {
+      "fitxers": {
+        "LICENSE": "LICENSE",
+        "LLICENCIA.md": "LLICENCIA.md",
+        "js/motor/geo-motor.js": "geo-motor.js"
+      }
     }
   }
 }
