@@ -162,7 +162,8 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 ### 9.1 New pieces web «Peces» (review artifact "Propostes de peces noves", 2026-11-30)
 
 Artifact `https://claude.ai/artifact/8qUFcPKuGK24AFT8drKtnB` (collections `respostes`, `replica`). New web
-`peces.step-quiz.net`, repo `step-quiz/peces` — **blocked: the user must create the repo and the Cloudflare Pages project**.
+`peces.step-quiz.net`, repo `step-quiz/peces` (created by the user). **Lot 1 done 2026-11-30** (bootstrap, G2, G4, T1–T3, P1;
+see peces `docs/STATE.md`); lots 2 (R1), 3 (A1, A3) and T4 pending.
 
 | Id | Item | Decision / lot |
 |---|---|---|
