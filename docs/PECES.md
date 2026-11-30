@@ -163,7 +163,7 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 
 Artifact `https://claude.ai/artifact/8qUFcPKuGK24AFT8drKtnB` (collections `respostes`, `replica`). New web
 `peces.step-quiz.net`, repo `step-quiz/peces` (created by the user). **Lot 1 done 2026-11-30** (bootstrap, G2, G4, T1–T3, P1;
-see peces `docs/STATE.md`); **lot 2 (R1) done 2026-11-30**; lot 3 (A1, A3) and T4 pending.
+see peces `docs/STATE.md`); **lot 2 (R1), lot 3 (A1, A3) and T4 done 2026-11-30**: every approved item of §9.1 is done.
 Known issue: `peces-svg.js` gives fixed pieces an `aria-label` but no role (axe violation); peces draws its fixed bar
 as background instead. Add `role="img"` to `.fixa` pieces before any web uses `fixa: true`.
 
@@ -174,17 +174,17 @@ as background instead. Add `role="img"` to `.fixa` pieces before any web uses `f
 | G3 | Printable piece sheets | **no** |
 | G4 | "Find them all" challenges: gallery with empty slots, no numbers (D3); «Aquest ja el tens» for duplicates | yes |
 | G5 | Order: lot 1 T1–T3 + P1; lot 2 R1; lot 3 A1 + A3; T4 last | yes |
-| T1 | Tangram silhouettes (own drawings, 45° steps, parallelogram mirrors; `compara`) | yes, lot 1 |
-| T2 | Tangram fractions (1/4, 1/8, 1/16) | yes, lot 1 |
-| T3 | Squares with 1–5 and 7 pieces; 6 impossible → «No es pot fer» button | yes, lot 1 |
-| T4 | The 13 convex tangram polygons (gallery) | yes, last |
-| P1 | Trominoes → tetrominoes → 12 pentominoes (gallery, `clau`/`iguals`) | yes, lot 1 |
+| T1 | Tangram silhouettes (own drawings, 45° steps, parallelogram mirrors; `compara`) | **done** (lot 1) |
+| T2 | Tangram fractions (1/4, 1/8, 1/16) | **done** (lot 1) |
+| T3 | Squares with 1–5 and 7 pieces; 6 impossible → «No es pot fer» button | **done** (lot 1) |
+| T4 | The 13 convex tangram polygons (gallery) | **done** |
+| P1 | Trominoes → tetrominoes → 12 pentominoes (gallery, `clau`/`iguals`) | **done** (lot 1) |
 | P2 | Area & perimeter with polyominoes | **dropped**: already in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`) |
 | P3 | Cube nets (folding) | **no** |
 | P4 | Pentomino rectangles | **no** |
-| R1 | Fractions with rods (1–10) and fraction wall; never the trademark name | yes, lot 2 |
+| R1 | Fractions with rods (1–10) and fraction wall; never the trademark name | **done** (lot 2) |
 | R2 | lcm/gcd with rod trains | **no** |
 | R3 | Compositions 2^(n−1) | **no** |
-| A1 | Algebra tiles: multiply and factorise, slider changes x | yes, lot 3 |
+| A1 | Algebra tiles: multiply and factorise, slider changes x | **done** (lot 3) |
 | A2 | Negative tiles and equations | **no** |
-| A3 | Completing the square with tiles | yes, lot 3 |
+| A3 | Completing the square with tiles | **done** (lot 3) |
