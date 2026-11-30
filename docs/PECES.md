@@ -158,3 +158,30 @@ Coordinates are those of `pare` (pass `T.grups.sobre` to use model units). Disap
 | M5 | Tessellations + Escher deformation (no wallpaper groups) | mosaics | 4 | **done** (mosaics `docs/STATE.md`; page `pla.html`, engines `js/motor/pla.js`, `js/motor/escher.js`; uses the new `ancoratges` option) |
 | P2 | Ruler-and-compass challenges (new web) | compas | 5 | **done** (repo `step-quiz/compas`, `compas.step-quiz.net`: 12 challenges E1–E12 on GeoMotor, verdict = exact match + same ids after moving the givens; see compas `docs/SPEC.md`) |
 | M6 | "Fes-ho tu" in pau procedures | pau | — | **rejected** by the user |
+
+### 9.1 New pieces web «Peces» (review artifact "Propostes de peces noves", 2026-11-30)
+
+Artifact `https://claude.ai/artifact/8qUFcPKuGK24AFT8drKtnB` (collections `respostes`, `replica`). New web
+`peces.step-quiz.net`, repo `step-quiz/peces` — **blocked: the user must create the repo and the Cloudflare Pages project**.
+
+| Id | Item | Decision / lot |
+|---|---|---|
+| G1 | New web «Peces» (one section per piece set, bootstrapped like compas) | yes |
+| G2 | «Taula lliure»: free table with every piece set, no verdict, saved in the browser, download/open as file | yes |
+| G3 | Printable piece sheets | **no** |
+| G4 | "Find them all" challenges: gallery with empty slots, no numbers (D3); «Aquest ja el tens» for duplicates | yes |
+| G5 | Order: lot 1 T1–T3 + P1; lot 2 R1; lot 3 A1 + A3; T4 last | yes |
+| T1 | Tangram silhouettes (own drawings, 45° steps, parallelogram mirrors; `compara`) | yes, lot 1 |
+| T2 | Tangram fractions (1/4, 1/8, 1/16) | yes, lot 1 |
+| T3 | Squares with 1–5 and 7 pieces; 6 impossible → «No es pot fer» button | yes, lot 1 |
+| T4 | The 13 convex tangram polygons (gallery) | yes, last |
+| P1 | Trominoes → tetrominoes → 12 pentominoes (gallery, `clau`/`iguals`) | yes, lot 1 |
+| P2 | Area & perimeter with polyominoes | **dropped**: already in `step-quiz/operacions` (`step-quiz.net/area-perimetre.html`) |
+| P3 | Cube nets (folding) | **no** |
+| P4 | Pentomino rectangles | **no** |
+| R1 | Fractions with rods (1–10) and fraction wall; never the trademark name | yes, lot 2 |
+| R2 | lcm/gcd with rod trains | **no** |
+| R3 | Compositions 2^(n−1) | **no** |
+| A1 | Algebra tiles: multiply and factorise, slider changes x | yes, lot 3 |
+| A2 | Negative tiles and equations | **no** |
+| A3 | Completing the square with tiles | yes, lot 3 |
